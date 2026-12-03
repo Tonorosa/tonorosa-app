@@ -20,7 +20,7 @@ export function PiePagina({ whatsapp, colecciones }: { whatsapp: string; colecci
           <div>
             <div className="grid gap-8 text-center sm:gap-6 md:grid-cols-12 md:gap-8 md:text-left">
               <div className="flex flex-col items-center gap-3 md:col-span-5 md:items-start">
-                <Logo alto={112} />
+                <Logo variante="frase" alto={150} />
                 <p className="max-w-xs text-sm leading-relaxed text-cafe md:max-w-sm">
                   Moda infantil creada con ternura, telas suaves y detalles que acompañan cada momento especial.
                 </p>
@@ -29,7 +29,7 @@ export function PiePagina({ whatsapp, colecciones }: { whatsapp: string; colecci
                 <h2 className="text-left font-display text-lg text-cafe sm:text-center md:text-left">Explorar</h2>
                 <nav aria-label="Explorar">
                   <ul className="mt-1 grid grid-cols-2 justify-items-start gap-x-4 sm:flex sm:flex-wrap sm:justify-center sm:gap-x-5 md:flex-col md:gap-x-0 md:gap-y-0">
-                    {ENLACES_TIENDA.slice(0, 2).map((enlace) => (
+                    {ENLACES_TIENDA.slice(1).map((enlace) => (
                       <li key={enlace.href}>
                         <Link href={enlace.href} className={CLASE_ENLACE}>
                           {enlace.etiqueta}

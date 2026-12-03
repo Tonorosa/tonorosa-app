@@ -1,24 +1,30 @@
 import type { Metadata, Viewport } from "next";
-import { Dancing_Script, Marcellus, Nunito } from "next/font/google";
+import { Montserrat, Playfair_Display, Poppins, Sacramento } from "next/font/google";
 import "./globals.css";
 
-const marcellus = Marcellus({
+const playfair = Playfair_Display({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-playfair",
+  display: "swap",
+});
+
+const poppins = Poppins({
+  weight: ["400", "500", "600", "700"],
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-poppins",
+  display: "swap",
+});
+
+const montserrat = Montserrat({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-montserrat",
+  display: "swap",
+});
+
+const sacramento = Sacramento({
   weight: "400",
-  subsets: ["latin"],
-  variable: "--font-marcellus",
-  display: "swap",
-});
-
-const dancing = Dancing_Script({
-  subsets: ["latin"],
-  variable: "--font-dancing",
-  display: "swap",
-});
-
-const nunito = Nunito({
-  weight: ["400", "600", "700"],
-  subsets: ["latin"],
-  variable: "--font-nunito",
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-sacramento",
   display: "swap",
 });
 
@@ -40,16 +46,23 @@ export const metadata: Metadata = {
     description: descripcion,
   },
   twitter: { card: "summary_large_image" },
-  icons: { icon: "/favicon.svg" },
+  icons: {
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/icono-tonorosa.png", type: "image/png", sizes: "512x512" },
+    ],
+    apple: "/icono-tonorosa.png",
+  },
 };
 
-export const viewport: Viewport = { themeColor: "#fff9f8" };
+export const viewport: Viewport = { themeColor: "#fdf9f4" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="es-CO"
-      className={`${marcellus.variable} ${dancing.variable} ${nunito.variable} antialiased`}
+      data-scroll-behavior="smooth"
+      className={`${playfair.variable} ${poppins.variable} ${montserrat.variable} ${sacramento.variable} scroll-smooth antialiased`}
     >
       <body className="min-h-screen bg-canvas font-body text-cafe">{children}</body>
     </html>

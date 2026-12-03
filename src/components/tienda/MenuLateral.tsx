@@ -80,7 +80,7 @@ export function MenuLateral({ abierto, onCerrar, colecciones, whatsapp }: MenuLa
             <X className="size-6" aria-hidden="true" />
           </button>
         </div>
-        <div className="flex-1 overflow-y-auto">
+        <div className="flex flex-1 flex-col overflow-y-auto">
           <nav aria-label="Principal" className="flex flex-col p-4">
             {ENLACES_TIENDA.map((enlace) => {
               const activo = esActivo(pathname, enlace.href);
@@ -101,7 +101,7 @@ export function MenuLateral({ abierto, onCerrar, colecciones, whatsapp }: MenuLa
             <nav aria-labelledby="menu-colecciones" className="mt-2 border-t border-borde pb-4">
               <h2
                 id="menu-colecciones"
-                className="px-7 pb-1 pt-4 font-display text-sm uppercase tracking-wide text-tenue"
+                className="px-7 pb-1 pt-4 font-label text-sm uppercase tracking-wide text-tenue"
               >
                 Nuestras colecciones
               </h2>
@@ -130,14 +130,14 @@ export function MenuLateral({ abierto, onCerrar, colecciones, whatsapp }: MenuLa
               </ul>
             </nav>
           )}
-          <Decor variant="rama-esquina-der" className="mb-3 ml-auto mr-3 mt-4 w-24" />
+          <Decor variant="rama-esquina-der" className="mb-0 ml-auto mr-3 mt-auto w-24 shrink-0" />
         </div>
         <div className="shrink-0 space-y-3 border-t border-borde bg-surface p-4">
           <a
             href={ENLACE_ASESORIA(whatsapp)}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-rosa-boton px-4 text-[17px] font-extrabold text-white text-shadow-boton hover:bg-rosa-boton-hover"
+            className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-rosa-boton px-4 font-label text-base font-semibold text-cafe-oscuro hover:bg-rosa-boton-hover"
           >
             <MessageCircle className="size-5" aria-hidden="true" />
             Atención por WhatsApp

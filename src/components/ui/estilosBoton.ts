@@ -6,7 +6,7 @@ const base =
 
 const variantes: Record<VarianteBoton, string> = {
   primario:
-    "bg-rosa-boton text-white font-extrabold text-[17px] text-shadow-boton hover:bg-rosa-boton-hover aria-disabled:bg-rosa-medio aria-disabled:text-tenue aria-disabled:text-shadow-none aria-disabled:pointer-events-none disabled:bg-rosa-medio disabled:text-tenue disabled:text-shadow-none disabled:cursor-not-allowed",
+    "bg-rosa-boton text-cafe-oscuro font-label font-semibold text-base hover:bg-rosa-boton-hover aria-disabled:bg-rosa-medio aria-disabled:text-tenue aria-disabled:pointer-events-none disabled:bg-rosa-medio disabled:text-tenue disabled:cursor-not-allowed",
   secundario:
     "border-2 border-rosa-accion text-rosa-accion bg-transparent hover:bg-rosa-suave disabled:border-rosa-medio disabled:text-tenue disabled:cursor-not-allowed",
   texto: "text-rosa-accion hover:underline disabled:text-tenue disabled:cursor-not-allowed",

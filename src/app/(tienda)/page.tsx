@@ -57,7 +57,7 @@ export default async function InicioPage() {
           <Decor variant="petalo-3" className="absolute bottom-6 right-1/4 z-0 w-6 -rotate-12 sm:w-8" />
           <Contenedor className="relative z-10 flex flex-col items-center text-center">
             <Logo alto={120} prioridad />
-            <h1 className="mt-6 font-script text-[40px] font-semibold leading-tight text-taupe lg:text-[64px]">
+            <h1 className="mt-6 font-script text-[40px] leading-tight text-taupe lg:text-[64px]">
               Un jardín de emociones
             </h1>
           </Contenedor>
@@ -73,7 +73,7 @@ export default async function InicioPage() {
         <Contenedor className="relative z-10 flex flex-col items-center text-center">
           <h2 className="flex flex-col items-center">
             <span className="text-xl text-cafe lg:text-2xl">Bienvenidas a</span>
-            <span className="flex items-center gap-3 font-script text-[56px] font-semibold leading-tight tracking-wider text-rosa-accion lg:gap-5 lg:text-[72px]">
+            <span className="flex items-center gap-3 font-script text-[56px] leading-tight tracking-wider text-rosa-accion lg:gap-5 lg:text-[72px]">
               <Heart className="hidden size-7 -rotate-12 stroke-1 sm:block lg:size-9" aria-hidden="true" />
               Tonorosa
               <Heart className="hidden size-7 rotate-12 stroke-1 sm:block lg:size-9" aria-hidden="true" />

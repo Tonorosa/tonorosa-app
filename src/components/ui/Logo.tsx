@@ -4,13 +4,22 @@ type LogoProps = {
   alto?: number;
   className?: string;
   prioridad?: boolean;
+  variante?: "normal" | "frase";
 };
 
-export function Logo({ alto = 64, className, prioridad = false }: LogoProps) {
-  const ancho = Math.round((alto * 191) / 174);
+export function Logo({
+  alto = 64,
+  className,
+  prioridad = false,
+  variante = "normal",
+}: LogoProps) {
+  const frase = variante === "frase";
+  const ancho = Math.round(
+    frase ? (alto * 94.5) / 104.25 : (alto * 185.25) / 171,
+  );
   return (
     <Image
-      src="/logo-tonorosa.svg"
+      src={frase ? "/logo-tonorosa-frase.svg" : "/logo-tonorosa.svg"}
       alt="Tonorosa by Leyar"
       width={ancho}
       height={alto}

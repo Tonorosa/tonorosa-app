@@ -23,7 +23,7 @@ const chip =
 const chipOff = "bg-rosa-medio text-cafe hover:bg-rosa-deco/40";
 const chipOn = "bg-rosa-boton text-cafe-oscuro";
 const etiquetaFila =
-  "w-28 shrink-0 text-xs font-bold uppercase tracking-[0.08em] text-tenue";
+  "w-28 shrink-0 font-label text-xs font-bold uppercase tracking-[0.08em] text-tenue";
 const filaChips = "flex min-w-0 flex-1 flex-wrap gap-2 pb-1";
 const opcion =
   "inline-flex min-h-11 items-center gap-2 rounded-full border border-borde bg-surface px-4 text-sm font-semibold text-cafe transition-colors hover:bg-rosa-suave focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rosa-accion aria-pressed:border-rosa-boton aria-pressed:bg-rosa-boton aria-pressed:text-cafe-oscuro";
@@ -131,7 +131,7 @@ export function BarraLateralFiltros({
   return (
     <aside aria-label="Filtros" className="hidden space-y-6 lg:sticky lg:top-24 lg:block lg:self-start">
       <div>
-        <p id="lbl-lat-col" className="mb-2 px-1 text-xs font-bold uppercase tracking-[0.08em] text-tenue">
+        <p id="lbl-lat-col" className="mb-2 px-1 font-label text-xs font-bold uppercase tracking-[0.08em] text-tenue">
           Colección
         </p>
         <nav aria-labelledby="lbl-lat-col" className="flex flex-col gap-1">
@@ -160,7 +160,7 @@ export function BarraLateralFiltros({
         </nav>
       </div>
       <div className="border-t border-borde pt-6">
-        <p id="lbl-lat-tipo" className="mb-2 px-1 text-xs font-bold uppercase tracking-[0.08em] text-tenue">
+        <p id="lbl-lat-tipo" className="mb-2 px-1 font-label text-xs font-bold uppercase tracking-[0.08em] text-tenue">
           Tipo de prenda
         </p>
         <nav aria-labelledby="lbl-lat-tipo" className="flex flex-col gap-1">
@@ -182,7 +182,7 @@ export function BarraLateralFiltros({
         </nav>
       </div>
       <form onSubmit={aplicarPrecio} className="space-y-3 border-t border-borde pt-6">
-        <p className="px-1 text-xs font-bold uppercase tracking-[0.08em] text-tenue">Precio</p>
+        <p className="px-1 font-label text-xs font-bold uppercase tracking-[0.08em] text-tenue">Precio</p>
         <CamposPrecio
           prefijo="l"
           rango={rango}

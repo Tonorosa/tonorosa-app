@@ -19,12 +19,12 @@ export default async function Image() {
           justifyContent: "center",
           width: "100%",
           height: "100%",
-          background: "#fff9f8",
-          border: "16px solid #fce8ec",
+          background: "#fdf9f4",
+          border: "16px solid #f5dfd2",
         }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={logo} width={372} height={348} alt="" />
+        <img src={logo} width={372} height={343} alt="" />
         <div style={{ fontSize: 44, color: "#5a4636", marginTop: 32 }}>Ropa infantil con ternura y estilo</div>
       </div>
     ),

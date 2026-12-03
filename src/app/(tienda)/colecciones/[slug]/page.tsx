@@ -40,7 +40,7 @@ export default async function ColeccionPage({ params }: Props) {
         <Decor variant="petalo-5" className="absolute bottom-6 left-[8%] z-0 hidden w-8 -rotate-12 md:block" />
         <Contenedor className="relative z-10">
           {coleccion.temporada && (
-            <p className="text-xs font-bold uppercase tracking-[0.08em] text-tenue">
+            <p className="font-label text-xs font-bold uppercase tracking-[0.08em] text-tenue">
               {coleccion.temporada}
             </p>
           )}

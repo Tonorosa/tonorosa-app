@@ -22,7 +22,7 @@ export default function TarjetaProducto({
         href={`/producto/${producto.slug}`}
         className="flex flex-1 flex-col after:absolute after:inset-0"
       >
-        <div className="relative aspect-[4/5] overflow-hidden bg-rosa-suave">
+        <div className="relative aspect-[2/3] overflow-hidden bg-rosa-suave">
           <Image
             src={producto.imagen}
             alt=""
@@ -44,7 +44,7 @@ export default function TarjetaProducto({
           )}
         </div>
         <div className="flex flex-1 flex-col gap-1 p-3 md:p-4">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-tenue">
+          <p className="font-label text-[11px] font-semibold uppercase tracking-[0.08em] text-tenue">
             {producto.categoria}
           </p>
           <h3

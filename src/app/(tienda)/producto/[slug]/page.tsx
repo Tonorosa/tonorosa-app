@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ChevronDown, ChevronRight, Truck } from "lucide-react";
+import { ChevronDown, ChevronRight, Heart, Truck } from "lucide-react";
 import { Decor } from "@/components/decor/Decor";
 import ConsultaWhatsApp from "@/components/tienda/ConsultaWhatsApp";
 import GaleriaProducto from "@/components/tienda/GaleriaProducto";
@@ -34,9 +34,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+function parrafosDe(texto: string) {
+  return texto
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+}
+
 function descripcionDe(producto: { nombre: string; descripcion: string }) {
   return (
-    producto.descripcion ||
+    parrafosDe(producto.descripcion)[0] ||
     `${producto.nombre} de Tonorosa by Leyar, ropa infantil con envíos a toda Colombia.`
   );
 }
@@ -128,31 +135,58 @@ export default async function ProductoPage({ params }: Props) {
             {producto.nombre}
           </h1>
           <p className="mt-4 text-2xl font-bold text-cafe">{formatearPrecio(producto.precio)}</p>
-          <p className="mt-4 text-base leading-relaxed text-cafe lg:text-[17px]">
-            {producto.descripcion}
-          </p>
-
-          <div className="mt-8">
+          <p className="mt-1 text-sm text-tenue">Precio de referencia de la talla más grande. No incluye IVA.</p>
+          <div className="mt-6">
             <ConsultaWhatsApp producto={producto} whatsapp={config.whatsapp} />
-            <div className="mt-6 flex items-center gap-4 rounded-md border border-rosa-deco bg-rosa-suave px-4 py-4">
-              <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-surface">
-                <Truck className="size-6 text-salvia-oscuro" aria-hidden="true" />
-              </span>
-              <div>
-                <p className="text-base font-semibold text-cafe">Envíos a toda Colombia</p>
-                <p className="text-sm text-tenue">Recibe tu pedido en cualquier ciudad del país</p>
-              </div>
+          </div>
+          <div className="mt-8 space-y-4 text-base leading-relaxed text-cafe lg:text-[17px]">
+            {parrafosDe(producto.descripcion).map((p, i) => (
+              <p key={i}>{p}</p>
+            ))}
+          </div>
+          <div className="mt-6 flex items-center gap-4 rounded-md border border-rosa-deco bg-rosa-suave px-4 py-4">
+            <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-surface">
+              <Truck className="size-6 text-salvia-oscuro" aria-hidden="true" />
+            </span>
+            <div>
+              <p className="text-base font-semibold text-cafe">Envíos a toda Colombia</p>
+              <p className="text-sm text-tenue">Recibe tu pedido en cualquier ciudad del país</p>
             </div>
           </div>
 
           <div className="mt-10 border-t border-borde">
-            <Acordeon titulo="Detalles">
-              Prendas pensadas para el día a día de tu peque, con telas suaves y acabados cuidados.
-              Cada pieza forma parte de una colección de temporada.
-            </Acordeon>
-            <Acordeon titulo="Cuidados">
-              Lava con agua fría y colores similares, sin blanqueador. Seca a la sombra y plancha a
-              temperatura baja para que dure mucho más.
+            {producto.detalles.length > 0 && (
+              <Acordeon titulo="Detalles que enamoran">
+                <ul className="space-y-2">
+                  {producto.detalles.map((d, i) => (
+                    <li key={i} className="flex items-start gap-2">
+                      <Heart className="mt-1.5 size-3.5 shrink-0 text-rosa-deco" aria-hidden="true" />
+                      <span>{d}</span>
+                    </li>
+                  ))}
+                </ul>
+              </Acordeon>
+            )}
+            <Acordeon titulo="Envíos y cambios">
+              <ul className="space-y-2">
+                {[
+                  "Envío gratis en compras desde $200.000.",
+                  "Despacho en 1 a 2 días hábiles después de confirmar el pago.",
+                  "Entrega aproximada en 3 días hábiles después del despacho, según la ciudad.",
+                  "Cambios por talla o preferencia hasta 15 días después de recibir el pedido.",
+                ].map((t) => (
+                  <li key={t} className="flex items-start gap-2">
+                    <Heart className="mt-1.5 size-3.5 shrink-0 text-rosa-deco" aria-hidden="true" />
+                    <span>{t}</span>
+                  </li>
+                ))}
+              </ul>
+              <Link
+                href="/politicas"
+                className="mt-4 inline-block font-semibold text-rosa-accion hover:underline"
+              >
+                Ver políticas completas
+              </Link>
             </Acordeon>
           </div>
         </div>

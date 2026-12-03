@@ -74,7 +74,7 @@ export function Encabezado({ colecciones, whatsapp }: EncabezadoProps) {
               <Search className="size-6" aria-hidden="true" />
             </button>
           </div>
-          <nav aria-label="Principal" className="hidden gap-10 lg:col-start-2 lg:row-start-1 lg:flex">
+          <nav aria-label="Principal" className="hidden gap-8 lg:col-start-2 lg:row-start-1 lg:flex">
             {ENLACES_TIENDA.map((enlace) => {
               const activo = esActivo(pathname, enlace.href);
               return (
