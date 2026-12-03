@@ -22,6 +22,8 @@ create table if not exists productos (
   slug text not null unique,
   nombre text not null,
   descripcion text not null default '',
+  colores text[] not null default '{}',
+  detalles text[] not null default '{}',
   precio integer not null check (precio >= 0),
   categoria text not null,
   coleccion_id integer references colecciones(id) on delete set null,
@@ -45,6 +47,7 @@ create table if not exists producto_medios (
   tipo text not null check (tipo in ('imagen', 'video')),
   url text not null,
   alt text not null default '',
+  color text,
   orden integer not null default 0
 );
 
@@ -108,7 +111,7 @@ create policy "lectura publica storage productos" on storage.objects for select 
 
 insert into tallas (id, nombre, orden, activa) values
   (1, '2', 2, true), (2, '4', 4, true), (3, '6', 6, true), (4, '8', 8, true),
-  (5, '10', 10, true), (6, '12', 12, true), (7, '14', 14, true), (8, '16', 16, true)
+  (5, '10', 10, true), (6, '12', 12, true)
 on conflict (id) do nothing;
 
 insert into colecciones (id, slug, nombre, descripcion, temporada, imagen_url, activa, destacada, orden) values
@@ -168,5 +171,5 @@ insert into carrusel_slides (id, tipo, url, url_movil, titulo, subtitulo, texto_
 on conflict (id) do nothing;
 
 insert into configuracion (id, whatsapp, texto_anuncio) values
-  (1, '573006569633', 'Moda infantil que hace florecer sonrisas')
+  (1, '573186830058', 'Moda infantil que hace florecer sonrisas')
 on conflict (id) do nothing;

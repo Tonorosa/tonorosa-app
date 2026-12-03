@@ -42,22 +42,31 @@ type FilaProducto = {
   activo: boolean;
   orden: number;
   creado_en: string;
+  colores: string[] | null;
+  detalles: string[] | null;
   colecciones: FilaColeccion | null;
   producto_tallas: {
     agotado: boolean;
-    tallas: { id: number; nombre: string; orden: number };
+    tallas: { id: number; nombre: string; orden: number } | null;
   }[];
   producto_medios: {
     id: number;
     tipo: "imagen" | "video";
     url: string;
     alt: string;
+    color: string | null;
     orden: number;
   }[];
 };
 
 function normalizar(t: string): string {
   return t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+}
+
+function urlPublica(ruta: string): string {
+  if (ruta.startsWith("http") || ruta.startsWith("/")) return ruta;
+  const base = (process.env.NEXT_PUBLIC_SUPABASE_URL ?? "").replace(/\/$/, "");
+  return `${base}/storage/v1/object/public/${ruta}`;
 }
 
 function aColeccion(f: FilaColeccion): Coleccion {
@@ -67,7 +76,7 @@ function aColeccion(f: FilaColeccion): Coleccion {
     nombre: f.nombre,
     descripcion: f.descripcion,
     temporada: f.temporada,
-    imagen: f.imagen_url,
+    imagen: urlPublica(f.imagen_url),
     activa: f.activa,
     destacada: f.destacada,
     orden: f.orden,
@@ -78,7 +87,7 @@ async function vistasPublicas(): Promise<ProductoVista[]> {
   const { data, error } = await clienteServidor()
     .from("productos")
     .select(
-      "*, colecciones(*), producto_tallas(agotado, tallas(id, nombre, orden)), producto_medios(id, tipo, url, alt, orden)",
+      "*, colecciones(*), producto_tallas(agotado, tallas(id, nombre, orden)), producto_medios(id, tipo, url, alt, color, orden)",
     )
     .eq("activo", true)
     .order("orden", { ascending: true });
@@ -93,17 +102,20 @@ async function vistasPublicas(): Promise<ProductoVista[]> {
       precio: p.precio,
       categoria: p.categoria,
       coleccionId: p.coleccion_id,
-      imagen: p.imagen_url,
+      imagen: urlPublica(p.imagen_url),
+      colores: p.colores ?? [],
+      detalles: p.detalles ?? [],
       medios: p.producto_medios
-        .map((m): Medio => ({ id: m.id, tipo: m.tipo, url: m.url, alt: m.alt, orden: m.orden }))
+        .map(
+          (m): Medio => ({ id: m.id, tipo: m.tipo, url: urlPublica(m.url), alt: m.alt, color: m.color ?? null, orden: m.orden }),
+        )
         .sort((a, b) => a.orden - b.orden),
       tallas: p.producto_tallas
-        .map((t) => ({
-          tallaId: t.tallas.id,
-          nombre: t.tallas.nombre,
-          orden: t.tallas.orden,
-          agotado: t.agotado,
-        }))
+        .flatMap((t) =>
+          t.tallas
+            ? [{ tallaId: t.tallas.id, nombre: t.tallas.nombre, orden: t.tallas.orden, agotado: t.agotado }]
+            : [],
+        )
         .sort((a, b) => a.orden - b.orden),
       agotado: p.agotado,
       activo: p.activo,
@@ -145,8 +157,8 @@ export async function obtenerCarrusel(): Promise<SlideCarrusel[]> {
   return data.map((s) => ({
     id: s.id,
     tipo: s.tipo,
-    url: s.url,
-    urlMovil: s.url_movil,
+    url: urlPublica(s.url),
+    urlMovil: s.url_movil === null ? null : urlPublica(s.url_movil),
     titulo: s.titulo,
     subtitulo: s.subtitulo,
     textoBoton: s.texto_boton,

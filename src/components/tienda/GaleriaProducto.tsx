@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Play } from "lucide-react";
 import type { Medio } from "@/types";
 
@@ -24,7 +25,7 @@ export default function GaleriaProducto({
   const lista: Medio[] =
     medios.length > 0
       ? [...medios].sort((a, b) => a.orden - b.orden)
-      : [{ id: 0, tipo: "imagen", url: imagen, alt: nombre, orden: 0 }];
+      : [{ id: 0, tipo: "imagen", url: imagen, alt: nombre, orden: 0, color: null }];
 
   const alDesplazar = () => {
     const el = pista.current;
@@ -37,6 +38,15 @@ export default function GaleriaProducto({
     if (el) el.scrollTo({ left: i * el.clientWidth, behavior: "smooth" });
   };
 
+  const color = useSearchParams().get("color");
+  const indiceColor = color ? lista.findIndex((m) => m.color === color) : -1;
+
+  useEffect(() => {
+    const el = pista.current;
+    if (indiceColor < 0 || !el) return;
+    el.scrollTo({ left: indiceColor * el.clientWidth, behavior: "smooth" });
+  }, [indiceColor]);
+
   return (
     <div className="flex flex-col gap-3 lg:flex-row-reverse lg:items-start lg:gap-4">
       <div className="relative min-w-0 flex-1">
@@ -46,7 +56,7 @@ export default function GaleriaProducto({
           className="flex snap-x snap-mandatory overflow-x-auto rounded-md [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {lista.map((m, i) => (
-            <div key={m.id} className="relative aspect-[4/5] w-full shrink-0 snap-center bg-rosa-suave">
+            <div key={m.id} className="relative aspect-[2/3] w-full shrink-0 snap-center bg-rosa-suave">
               {m.tipo === "video" ? (
                 <video
                   src={m.url}
@@ -99,7 +109,7 @@ export default function GaleriaProducto({
                 onClick={() => ir(i)}
                 aria-label={`Ver imagen ${i + 1}`}
                 aria-current={i === activo ? "true" : undefined}
-                className={`relative block aspect-[4/5] w-20 overflow-hidden rounded-sm border-2 bg-rosa-suave focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rosa-accion ${i === activo ? "border-rosa-accion" : "border-borde opacity-80 hover:opacity-100"}`}
+                className={`relative block aspect-[2/3] w-20 overflow-hidden rounded-sm border-2 bg-rosa-suave focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rosa-accion ${i === activo ? "border-rosa-accion" : "border-borde opacity-80 hover:opacity-100"}`}
               >
                 {m.tipo === "video" ? (
                   <span className="flex size-full items-center justify-center text-rosa-accion">

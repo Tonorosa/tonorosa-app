@@ -12,6 +12,7 @@ export type Medio = {
   tipo: "imagen" | "video";
   url: string;
   alt: string;
+  color: string | null;
   orden: number;
 };
 
@@ -20,6 +21,8 @@ export type Producto = {
   slug: string;
   nombre: string;
   descripcion: string;
+  colores: string[];
+  detalles: string[];
   precio: number;
   categoria: string;
   coleccionId: number | null;
