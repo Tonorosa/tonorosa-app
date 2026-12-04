@@ -76,10 +76,9 @@ export default async function PaginaPoliticas() {
               Realizamos envíos a nivel nacional, a través de empresas transportadoras que cuenten con cobertura en el destino solicitado. La disponibilidad del servicio dependerá de las zonas y condiciones de cobertura de cada transportadora.
             </p>
             <h3 className={CLASE_H3}>Costos de envío</h3>
-            <ul className={CLASE_UL}>
-              <li>Las compras inferiores a $200.000 COP tendrán un costo de envío, que será informado antes de finalizar la compra.</li>
-              <li>Las compras iguales o superiores a $200.000 COP contarán con envío gratis.</li>
-            </ul>
+            <p className={CLASE_P}>
+              El costo de envío depende de la ciudad de destino y se informa antes de confirmar la compra. Escríbenos por WhatsApp para consultarlo.
+            </p>
             <h3 className={CLASE_H3}>Preparación y despacho</h3>
             <p className={CLASE_P}>
               Una vez confirmado el pago, nuestro equipo preparará tu pedido y realizará el despacho en un plazo aproximado de 1 a 2 días hábiles.

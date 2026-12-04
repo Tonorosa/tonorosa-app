@@ -170,7 +170,7 @@ export default async function ProductoPage({ params }: Props) {
             <Acordeon titulo="Envíos y cambios">
               <ul className="space-y-2">
                 {[
-                  "Envío gratis en compras desde $200.000.",
+                  "El costo del envío depende de la ciudad; pregúntanos por WhatsApp.",
                   "Despacho en 1 a 2 días hábiles después de confirmar el pago.",
                   "Entrega aproximada en 3 días hábiles después del despacho, según la ciudad.",
                   "Cambios por talla o preferencia hasta 15 días después de recibir el pedido.",
