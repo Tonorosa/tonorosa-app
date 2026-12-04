@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Políticas de envíos, cambios y garantías",
   description:
     "Conoce las políticas de envíos, cambios, garantía, retracto y devoluciones de Tonorosa by Leyar.",
+  alternates: { canonical: "/politicas" },
 };
 
 const INDICE = [

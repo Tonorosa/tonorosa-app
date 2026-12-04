@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "Nosotros",
   description:
     "Vestimos la infancia con dulzura, creatividad y detalles que hacen florecer sonrisas. Conoce la marca Tonorosa by Leyar.",
+  alternates: { canonical: "/nosotros" },
 };
 
 const VALORES = [

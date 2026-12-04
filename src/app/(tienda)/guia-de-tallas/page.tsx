@@ -6,6 +6,7 @@ import { obtenerConfiguracion } from "@/lib/datos/tienda";
 export const metadata: Metadata = {
   title: "Guía de tallas",
   description: "Medidas de pecho, cintura y cadera para elegir la talla de tu niña, de la 2 a la 12.",
+  alternates: { canonical: "/guia-de-tallas" },
 };
 
 const TALLAS = ["Talla 2", "Talla 4", "Talla 6", "Talla 8", "Talla 10", "Talla 12"];

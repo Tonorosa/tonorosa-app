@@ -17,6 +17,7 @@ export const metadata: Metadata = {
   title: "Catálogo",
   description:
     "Ropa infantil Tonorosa: vestidos, conjuntos y más para las más pequeñas. Envíos a toda Colombia.",
+  alternates: { canonical: "/catalogo" },
 };
 
 type Params = Promise<Record<string, string | string[] | undefined>>;

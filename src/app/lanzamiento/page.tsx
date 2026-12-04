@@ -5,6 +5,7 @@ import { fechasLanzamiento } from "@/lib/acceso-anticipado";
 export const metadata: Metadata = {
   title: { absolute: "Lanzamiento Colección Ensueño | Tonorosa by Leyar" },
   description: "La Colección Ensueño de Tonorosa by Leyar llega muy pronto. Ropa infantil hecha con cariño.",
+  robots: { index: false, follow: false },
 };
 
 export default async function PaginaLanzamiento({

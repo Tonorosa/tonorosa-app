@@ -24,6 +24,7 @@ export const metadata: Metadata = {
   title: { absolute: "Tonorosa by Leyar | Ropa infantil con ternura y estilo" },
   description:
     "Ropa para las más pequeñas con diseños únicos, calidad y confort. Envíos a toda Colombia. Te atendemos por WhatsApp.",
+  alternates: { canonical: "/" },
 };
 
 export default async function InicioPage() {
