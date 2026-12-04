@@ -25,7 +25,7 @@ function armarConsulta(
   const enColor = color ? ` en color ${color}` : "";
   const mensaje = producto.agotado
     ? `Hola, quisiera saber si van a tener de nuevo ${producto.nombre}${enColor}. La vi aquí: ${url}`
-    : `Hola, me interesa ${producto.nombre}${enColor}${talla ? `${color ? "," : " en"} talla ${talla}` : ""} (precio de referencia ${formatearPrecio(producto.precio)}). La vi aquí: ${url}`;
+    : `Hola, me interesa ${producto.nombre}${enColor}${talla ? `${color ? "," : " en"} talla ${talla}` : ""} (${formatearPrecio(producto.precio)}). La vi aquí: ${url}`;
   return { mensaje, url };
 }
 
@@ -212,7 +212,7 @@ export default function ConsultaWhatsApp({ producto, whatsapp }: ConsultaWhatsAp
 
       <div className="fixed inset-x-0 bottom-0 z-30 flex min-h-16 items-center justify-between gap-3 border-t border-borde bg-canvas px-4 pb-[env(safe-area-inset-bottom)] shadow-elevada lg:static lg:block lg:min-h-0 lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none">
         <div className="min-w-0 shrink lg:hidden">
-          <p className="truncate text-xs text-tenue">Precio de referencia</p>
+          <p className="truncate text-xs text-tenue">Precio</p>
           <p className="text-lg font-bold leading-tight text-cafe">
             {formatearPrecio(producto.precio)}
           </p>

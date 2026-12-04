@@ -135,7 +135,6 @@ export default async function ProductoPage({ params }: Props) {
             {producto.nombre}
           </h1>
           <p className="mt-4 text-2xl font-bold text-cafe">{formatearPrecio(producto.precio)}</p>
-          <p className="mt-1 text-sm text-tenue">Precio de referencia de la talla más grande. No incluye IVA.</p>
           <div className="mt-6">
             <ConsultaWhatsApp producto={producto} whatsapp={config.whatsapp} />
           </div>
