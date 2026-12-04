@@ -11,9 +11,9 @@ export const metadata: Metadata = {
 const TALLAS = ["Talla 2", "Talla 4", "Talla 6", "Talla 8", "Talla 10", "Talla 12"];
 
 const FILAS = [
-  { medida: "Contorno de pecho", valores: [58, 62, 64, 72, 76, 80] },
-  { medida: "Contorno de cintura", valores: [52, 54, 56, 60, 63, 65] },
-  { medida: "Contorno de cadera", valores: [64, 68, 72, 76, 80, 84] },
+  { medida: "Contorno de pecho", corta: "Pecho", valores: [58, 62, 64, 72, 76, 80] },
+  { medida: "Contorno de cintura", corta: "Cintura", valores: [52, 54, 56, 60, 63, 65] },
+  { medida: "Contorno de cadera", corta: "Cadera", valores: [64, 68, 72, 76, 80, 84] },
 ];
 
 const PASOS = [
@@ -44,16 +44,47 @@ export default async function PaginaGuiaTallas() {
     <Contenedor className="py-10 md:py-14">
       <h1 className="text-center font-display text-3xl leading-tight text-cafe md:text-4xl">Guía de tallas</h1>
 
-      <div className="mt-8 grid items-center gap-8 lg:grid-cols-[240px_1fr] lg:gap-12">
+      <div className="mt-8 grid grid-cols-1 items-center gap-8 lg:grid-cols-[240px_1fr] lg:gap-12">
         <Image
-          src="/guia-tallas/nina.jpg"
+          src="/guia-tallas/nina.png"
           alt="Niña con vestido rosado de pie, de frente"
-          width={672}
-          height={1024}
-          className="mx-auto hidden h-auto w-full max-w-72 mix-blend-multiply lg:block"
+          width={324}
+          height={914}
+          className="mx-auto hidden h-[440px] w-auto lg:block"
         />
-        <div>
-          <div className="overflow-x-auto rounded-lg border border-borde">
+        <div className="min-w-0">
+          <div className="rounded-lg border border-borde md:hidden">
+            <table className="w-full border-collapse text-center text-sm">
+              <caption className="sr-only">Medidas por talla, en centímetros</caption>
+              <thead>
+                <tr className="bg-rosa-suave">
+                  <th scope="col" className="border border-borde p-2.5 font-bold text-cafe">
+                    Talla
+                  </th>
+                  {FILAS.map((f) => (
+                    <th key={f.corta} scope="col" className="border border-borde p-2.5 font-bold text-cafe">
+                      {f.corta}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {TALLAS.map((talla, i) => (
+                  <tr key={talla} className="bg-surface">
+                    <th scope="row" className="border border-borde bg-rosa-suave p-2.5 font-bold text-cafe">
+                      {talla}
+                    </th>
+                    {FILAS.map((f) => (
+                      <td key={f.corta} className="border border-borde p-2.5 text-cafe">
+                        {f.valores[i]}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="hidden overflow-x-auto rounded-lg border border-borde md:block">
             <table className="w-full min-w-136 border-collapse text-center text-sm md:text-base">
               <caption className="sr-only">Medidas por talla, en centímetros</caption>
               <thead>
@@ -100,7 +131,7 @@ export default async function PaginaGuiaTallas() {
                 height={400}
                 className="size-40 rounded-full object-cover md:size-44"
               />
-              <h3 className="mt-4 font-display text-xl text-cafe">{paso.titulo}</h3>
+              <h3 className="mt-4 font-label font-semibold text-lg text-cafe">{paso.titulo}</h3>
               <p className="mt-2 text-base leading-relaxed text-cafe">{paso.texto}</p>
             </li>
           ))}
