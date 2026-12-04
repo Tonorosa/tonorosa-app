@@ -51,7 +51,7 @@ function descripcionDe(producto: { nombre: string; descripcion: string }) {
 function Acordeon({ titulo, children }: { titulo: string; children: React.ReactNode }) {
   return (
     <details className="group border-b border-borde">
-      <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-4 font-display text-xl text-cafe focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rosa-accion [&::-webkit-details-marker]:hidden">
+      <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-4 font-label font-semibold text-lg text-cafe focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rosa-accion [&::-webkit-details-marker]:hidden">
         {titulo}
         <ChevronDown
           className="size-5 shrink-0 text-rosa-accion transition-transform duration-200 group-open:rotate-180"

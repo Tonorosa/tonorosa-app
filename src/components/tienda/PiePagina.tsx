@@ -20,15 +20,20 @@ export function PiePagina({ whatsapp, colecciones }: { whatsapp: string; colecci
           <div>
             <div className="grid gap-8 text-center sm:gap-6 md:grid-cols-12 md:gap-8 md:text-left">
               <div className="flex flex-col items-center gap-3 md:col-span-5 md:items-start">
-                <Logo variante="frase" alto={150} />
+                <div className="md:hidden">
+                  <Logo variante="frase" alto={230} />
+                </div>
+                <div className="hidden md:block">
+                  <Logo variante="frase" alto={260} />
+                </div>
                 <p className="max-w-xs text-sm leading-relaxed text-cafe md:max-w-sm">
                   Moda infantil creada con ternura, telas suaves y detalles que acompañan cada momento especial.
                 </p>
               </div>
               <div className="md:col-span-3">
-                <h2 className="text-left font-display text-lg text-cafe sm:text-center md:text-left">Explorar</h2>
+                <h2 className="text-left font-label text-sm font-bold uppercase tracking-[0.08em] text-cafe-oscuro sm:text-center md:text-left">Explorar</h2>
                 <nav aria-label="Explorar">
-                  <ul className="mt-1 grid grid-cols-2 justify-items-start gap-x-4 sm:flex sm:flex-wrap sm:justify-center sm:gap-x-5 md:flex-col md:gap-x-0 md:gap-y-0">
+                  <ul className="mt-2 grid grid-cols-2 justify-items-start gap-x-4 sm:flex sm:flex-wrap sm:justify-center sm:gap-x-5 md:flex-col md:gap-x-0 md:gap-y-0">
                     {ENLACES_TIENDA.slice(1).map((enlace) => (
                       <li key={enlace.href}>
                         <Link href={enlace.href} className={CLASE_ENLACE}>
@@ -47,8 +52,8 @@ export function PiePagina({ whatsapp, colecciones }: { whatsapp: string; colecci
                 </nav>
               </div>
               <div className="border-t border-borde pt-6 sm:border-0 sm:pt-0 md:col-span-4">
-                <h2 className="text-left font-display text-lg text-cafe sm:text-center md:text-left">Atención</h2>
-                <div className="mt-1 flex flex-col items-start sm:items-center md:items-start">
+                <h2 className="text-left font-label text-sm font-bold uppercase tracking-[0.08em] text-cafe-oscuro sm:text-center md:text-left">Atención</h2>
+                <div className="mt-2 flex flex-col items-start sm:items-center md:items-start">
                   <p className="flex min-h-11 items-center gap-2 text-sm text-cafe md:min-h-6">
                     <Truck className="size-5 text-rosa-deco" aria-hidden="true" />
                     Envíos a toda Colombia

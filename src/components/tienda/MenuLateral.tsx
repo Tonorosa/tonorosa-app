@@ -70,7 +70,7 @@ export function MenuLateral({ abierto, onCerrar, colecciones, whatsapp }: MenuLa
         className={`absolute inset-y-0 left-0 flex w-[85%] max-w-80 flex-col bg-canvas shadow-elevada transition-transform duration-300 ${abierto ? "translate-x-0" : "-translate-x-full"}`}
       >
         <div className="flex items-center justify-between border-b border-borde px-4 py-3">
-          <Logo alto={48} />
+          <Logo alto={80} />
           <button
             type="button"
             onClick={onCerrar}

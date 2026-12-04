@@ -18,7 +18,7 @@ const INDICE = [
 
 const CLASE_SECCION = "scroll-mt-28 border-t border-borde pt-8 lg:scroll-mt-40";
 const CLASE_H2 = "font-display text-2xl leading-tight text-cafe md:text-3xl";
-const CLASE_H3 = "mt-6 font-display text-lg text-cafe";
+const CLASE_H3 = "mt-6 font-label font-semibold text-lg text-cafe";
 const CLASE_P = "mt-3 text-base leading-relaxed text-cafe";
 const CLASE_UL = "mt-3 list-disc space-y-1.5 pl-6 text-base leading-relaxed text-cafe marker:text-rosa-deco";
 const CLASE_ENLACE = "font-semibold text-rosa-accion underline underline-offset-4 hover:text-rosa-hover";
